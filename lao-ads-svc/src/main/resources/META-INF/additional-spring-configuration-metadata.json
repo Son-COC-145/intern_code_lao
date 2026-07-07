@@ -1,0 +1,14 @@
+{
+  "properties": [
+    {
+      "name": "app.logging.request-filter.enabled",
+      "type": "java.lang.String",
+      "description": "Enable Request & Response Logging Filter."
+    },
+    {
+      "name": "app.logging.service-monitoring.enabled",
+      "type": "java.lang.String",
+      "description": "Enable Logging Service Execution Time."
+    }
+  ]
+}

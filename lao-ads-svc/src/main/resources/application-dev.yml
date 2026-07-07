@@ -1,0 +1,105 @@
+application:
+  name: ${spring.application.name:lao-ads}
+  version: 0.0.1
+  allow-unicode: true
+
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:123}
+      enabled: false
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: lao-ads
+  servlet:
+    multipart:
+      max-file-size: -1
+      max-request-size: -1
+  task:
+    execution:
+      pool:
+        core-size: 8
+        max-size: 16
+        queue-capacity: 3000
+      thread-name-prefix: "lao-executor-"
+      shutdown:
+        await-termination: true
+        await-termination-period: 1800
+  datasource:
+    url: jdbc:postgresql://localhost:5432/lao-ads
+    username: postgres
+    password: 123
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        enable_lazy_load_no_trans: true
+    show-sql: false
+    open-in-view: false
+
+  cloud:
+    discovery:
+      client:
+        simple:
+          instances:
+            MYDIO-LOGGING[0]:
+              uri: ${SIMPLE_LOGGING_URI:http://localhost:9013}
+  kafka:
+    enable: true
+    bootstrap-servers: ${KAFKA_HOST:localhost}:${KAFKA_PORT:39192}
+    producer:
+      retries: 0
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+    consumer:
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+    topic-and-group:
+      test-topic: com.lao.payment.private.event.worker-his
+
+server:
+  port: 8080
+  servlet:
+    context-path: /ads
+
+app:
+  logging:
+    request-filter:
+      enabled: true
+      max-content-length: 2000
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+        type:
+          descriptor:
+            sql:
+              BasicBinder: TRACE
+    com.lao.appointment.feign: DEBUG
+    software.amazon.awssdk: DEBUG
+
+#springdoc:
+#  swagger-ui:
+#    config-url: /ephr/payment/v3/api-docs/swagger-config
+#    url: /ephr/payment/v3/api-docs
+
+eureka:
+  client:
+    enabled: false
+    serviceUrl:
+      defaultZone: ${EUREKA_SERVER:http://localhost:9000/eureka/}
+
+
+

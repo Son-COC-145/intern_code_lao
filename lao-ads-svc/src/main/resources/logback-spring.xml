@@ -1,0 +1,42 @@
+<configuration>
+    <appender name="STDOUT-HIGHLIGHT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- @formatter:off -->
+            <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ, UTC} %highlight(%-4level) [%blue(%t)] [%yellow(%X{request.id})] %green(%logger{36}.%L): %msg%n%throwable
+                <!-- @formatter:on -->
+            </pattern>
+        </encoder>
+    </appender>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- @formatter:off -->
+            <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ, UTC} %-4level [%t] [%X{request.id}] %logger{36}.%L: %msg%n%throwable
+                <!-- @formatter:on -->
+            </pattern>
+        </encoder>
+    </appender>
+
+    <appender name="SAVE-TO-FILE" class="ch.qos.logback.core.FileAppender">
+        <file>${LOG_PATH}/log.log</file>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!-- @formatter:off -->
+            <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ, UTC} %-4level [%t] [%X{request.id}] %logger{36}.%L: %msg%n%throwable
+                <!-- @formatter:on -->
+            </pattern>
+        </encoder>
+    </appender>
+
+    <springProfile name="default | dev | local">
+        <root level="INFO">
+            <appender-ref ref="STDOUT-HIGHLIGHT"/>
+        </root>
+    </springProfile>
+
+    <springProfile name="sit | uat | prod">
+        <root level="INFO">
+            <appender-ref ref="SAVE-TO-FILE"/>
+            <appender-ref ref="LOGSTASH"/>
+        </root>
+    </springProfile>
+</configuration>

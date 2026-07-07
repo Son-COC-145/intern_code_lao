@@ -1,0 +1,17 @@
+version: '3'
+services:
+  appointment-svc:
+    image: registry.gitlab.com/tmed-backend/tmed-be-java/ephr-appointment-svc:1.0.0
+    networks:
+      - backend
+    ports:
+      - "9014:9014"
+    env_file:
+      - .env
+    volumes:
+      - ./application.yml:/app/application.yml
+      - ./application-dev.yml:/app/application-dev.yml
+
+networks:
+  backend:
+    driver: bridge
